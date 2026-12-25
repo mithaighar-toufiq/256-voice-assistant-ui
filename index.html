@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>256 Voice Assistant UI - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="14" fill="#7a1f1f"/><rect x="26" y="10" width="12" height="24" rx="6" fill="#fdf6ec"/><path d="M18 28 a14 14 0 0 0 28 0" fill="none" stroke="#fdf6ec" stroke-width="4" stroke-linecap="round"/><path d="M32 42 v9 M23 55 h18" stroke="#f2b544" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 256 - AI</p>
+    <h1>Voice Assistant UI</h1>
+    <p class="sub">Talk or type. This assistant answers with the browser speech tools when they exist, and with plain text when they do not. Try: what is the time, calculate 12 plus 7, note buy milk, tell me a joke.</p>
+  </div>
+</header>
+
+<div class="honest" role="note">
+  <strong>Honest label:</strong> this is a rule-based assistant, not a cloud AI and not a language model. It matches your words against a fixed command list written in this page. Speech recognition and speech output come from your browser (the Web Speech API). In some browsers, especially Chrome, recognition audio is sent to the browser vendor servers and needs internet. This page itself has no server and sends nothing anywhere. If speech is unsupported or permission is denied, typing always works.
+</div>
+
+<main>
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="tab active" data-tab="assistant">Assistant</button>
+    <button type="button" class="tab" data-tab="commands">Commands</button>
+    <button type="button" class="tab" data-tab="notes">Notes</button>
+    <button type="button" class="tab" data-tab="about">About</button>
+  </nav>
+
+  <section id="panel-assistant" class="card panel">
+    <div class="statusRow">
+      <span id="micDot" class="dot" aria-hidden="true"></span>
+      <p id="statusText" class="status">Ready. Type a command or press the microphone button.</p>
+    </div>
+    <p id="supportText" class="support"></p>
+    <div id="chatLog" class="chat" aria-live="polite" aria-label="Conversation"></div>
+    <p id="interimText" class="interim" aria-live="polite"></p>
+    <div class="composer">
+      <button type="button" id="btnMic" class="micBtn" aria-label="Start voice input">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11 a7 7 0 0 0 14 0 M12 18 v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <label class="sr" for="cmdInput">Type a command</label>
+      <input id="cmdInput" type="text" placeholder="Type a command, for example: calculate 45 divided by 9" autocomplete="off" maxlength="300">
+      <button type="button" id="btnSend">Send</button>
+    </div>
+    <div class="quickRow" id="quickRow"></div>
+    <div class="voiceControls">
+      <label class="check"><input type="checkbox" id="chkSpeak" checked> Speak replies aloud</label>
+      <label>Voice
+        <select id="voiceSelect"><option value="">Browser default voice</option></select>
+      </label>
+      <label>Speed <input type="range" id="rateRange" min="0.6" max="1.6" step="0.1" value="1"> <span id="rateText">1.0x</span></label>
+      <button type="button" id="btnStopSpeak" class="ghost">Stop speaking</button>
+    </div>
+    <p id="timerText" class="timer" aria-live="polite"></p>
+    <div class="row">
+      <button type="button" id="btnExport" class="ghost">Download transcript</button>
+      <button type="button" id="btnClearChat" class="ghost">Clear conversation</button>
+    </div>
+  </section>
+
+  <section id="panel-commands" class="card panel" hidden>
+    <h2>What you can say or type</h2>
+    <p class="hint">Say "open commands", "open notes" or "open about" to jump between sections by voice.</p>
+    <div id="commandList"></div>
+  </section>
+
+  <section id="panel-notes" class="card panel" hidden>
+    <h2>Your notes</h2>
+    <p class="hint">Say "note" followed by anything to save it, for example "note call the bank tomorrow". Notes stay on this device only.</p>
+    <ul id="notesList" class="notes"></ul>
+    <p id="notesEmpty" class="hint">No notes yet.</p>
+    <div class="row">
+      <button type="button" id="btnClearNotes" class="ghost">Delete all notes</button>
+    </div>
+  </section>
+
+  <section id="panel-about" class="card panel" hidden>
+    <h2>About this assistant</h2>
+    <p>This page is a rule-based voice assistant demo. Your words are matched against fixed patterns: time and date from your device clock, a small safe calculator written from scratch (no eval), notes saved in local storage, jokes from a built-in list, a countdown timer, and section navigation.</p>
+    <p>It cannot browse the web, check live weather, control other apps, or understand free-form questions the way a cloud assistant can. When it does not understand, it says so and suggests commands it does know.</p>
+    <p>Speech recognition support varies: Chrome and Edge usually support it, Firefox generally does not, and Safari support is partial. In Chrome, recognition may send audio to Google servers and need internet. Speech output (text to speech) works offline in most browsers using installed voices.</p>
+  </section>
+</main>
+
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
